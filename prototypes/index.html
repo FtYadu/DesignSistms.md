@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Systems Portfolio Prototype Gallery</title>
+<style>
+:root{--bg:#0b0d12;--panel:#141821;--text:#f8fafc;--muted:#a7b0c0;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at top left,#263044 0,#0b0d12 38%,#050608 100%);color:var(--text)}
+a{color:inherit}.shell{width:min(1440px,calc(100% - 32px));margin:auto;padding:36px 0 64px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:stretch;margin-bottom:24px}.hero-copy,.control-panel{border:1px solid var(--line);background:rgba(20,24,33,.76);backdrop-filter:blur(18px);border-radius:28px;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,.28)}.eyebrow{color:#7dd3fc;text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:800}h1{font-size:clamp(40px,7vw,96px);line-height:.88;margin:10px 0 18px;letter-spacing:-.08em}.hero p{color:var(--muted);font-size:18px;line-height:1.7;max-width:780px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}.stat{border:1px solid var(--line);border-radius:20px;padding:16px;background:rgba(255,255,255,.04)}.stat strong{display:block;font-size:28px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}button,input{font:inherit}.filters button,.prototype-nav button{border:1px solid var(--line);background:#fff;color:#0f172a;border-radius:999px;padding:9px 13px;cursor:pointer;font-weight:800}.filters button.active{background:#7dd3fc}#search{width:100%;border:1px solid var(--line);background:#090b10;color:var(--text);border-radius:16px;padding:14px 16px;margin-top:14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(292px,1fr));gap:18px}.system-card{min-height:430px;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 16%,#fff),#fff 46%);color:#10131a;box-shadow:0 18px 60px rgba(0,0,0,.25);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}.system-card.dark{background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 22%,#10131a),#050608 56%);color:#fff}.system-card:hover{transform:translateY(-6px);box-shadow:0 28px 80px color-mix(in srgb,var(--accent) 25%,rgba(0,0,0,.34));border-color:var(--accent)}.prototype-nav{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 0;font-weight:900}.prototype-nav button{background:var(--accent);color:#050608;border:0}.prototype-hero{margin:14px;min-height:188px;border-radius:22px;position:relative;overflow:hidden;display:flex;align-items:end;padding:16px;background:#111}.prototype-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.75) contrast(1.1);opacity:.32}.prototype-hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at top right,var(--accent),transparent 38%)}.prototype-hero div{position:relative;z-index:1}.prototype-hero p{font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px;opacity:.75}.prototype-hero h2{font-size:28px;line-height:1;margin:0;letter-spacing:-.04em}.prototype-content{padding:0 18px 20px}.prototype-content p{color:color-mix(in srgb,currentColor 68%,transparent);line-height:1.55}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips span{border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);border-radius:999px;padding:7px 10px;background:color-mix(in srgb,var(--accent) 14%,transparent);font-size:12px;font-weight:800}.empty{display:none;border:1px dashed var(--line);border-radius:24px;padding:36px;text-align:center;color:var(--muted)}@media (max-width:860px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="shell">
+<section class="hero">
+<div class="hero-copy"><div class="eyebrow">Personal website prototypes</div><h1>73 design-system portfolio prototypes.</h1><p>Browse simple interactive website starting points for every system captured in <code>design.md</code>. Each card shows how the design language can become a personal portfolio with Cloudinary-served visuals, work sections, and contact flows.</p><div class="stats"><div class="stat"><strong>73</strong><span>systems</span></div><div class="stat"><strong>10</strong><span>categories</span></div><div class="stat"><strong>1</strong><span>prototype gallery</span></div></div></div>
+<aside class="control-panel"><div class="eyebrow">Filter gallery</div><input id="search" type="search" placeholder="Search systems, categories, or moods"><div class="filters"><button type="button" data-filter="All">All</button><button type="button" data-filter="AI &amp; LLM Platforms">AI &amp; LLM Platforms</button><button type="button" data-filter="Automotive">Automotive</button><button type="button" data-filter="Backend, Database &amp; DevOps">Backend, Database &amp; DevOps</button><button type="button" data-filter="Design &amp; Creative Tools">Design &amp; Creative Tools</button><button type="button" data-filter="Developer Tools &amp; IDEs">Developer Tools &amp; IDEs</button><button type="button" data-filter="E-commerce &amp; Retail">E-commerce &amp; Retail</button><button type="button" data-filter="Fintech &amp; Crypto">Fintech &amp; Crypto</button><button type="button" data-filter="Media &amp; Consumer Tech">Media &amp; Consumer Tech</button><button type="button" data-filter="Productivity &amp; SaaS">Productivity &amp; SaaS</button><button type="button" data-filter="Retro Web Nostalgia">Retro Web Nostalgia</button></div></aside>
+</section>
+<section class="grid" id="grid"><article class="system-card light" data-category="AI &amp; LLM Platforms" data-name="claude" style="--accent:#d97757">
+  <div class="prototype-nav"><span>Claude</span><button type="button" aria-label="Preview Claude">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Claude portfolio asset">
+    <div><p>AI &amp; LLM Platforms</p><h2>Warm Editorial AI Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Claude: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="AI &amp; LLM Platforms" data-name="cohere" style="--accent:#7c3aed">
+  <div class="prototype-nav"><span>Cohere</span><button type="button" aria-label="Preview Cohere">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Cohere portfolio asset">
+    <div><p>AI &amp; LLM Platforms</p><h2>Enterprise AI Dashboard Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Cohere: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card dark" data-category="AI &amp; LLM Platforms" data-name="elevenlabs" style="--accent:#00e5ff">
+  <div class="prototype-nav"><span>ElevenLabs</span><button type="button" aria-label="Preview ElevenLabs">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for ElevenLabs portfolio asset">
+    <div><p>AI &amp; LLM Platforms</p><h2>Cinematic Voice Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by ElevenLabs: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card dark" data-category="AI &amp; LLM Platforms" data-name="minimax" style="--accent:#10b981">
+  <div class="prototype-nav"><span>Minimax</span><button type="button" aria-label="Preview Minimax">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Minimax portfolio asset">
+    <div><p>AI &amp; LLM Platforms</p><h2>Neon Model Lab Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Minimax: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="AI &amp; LLM Platforms" data-name="mistral ai" style="--accent:#facc15">
+  <div class="prototype-nav"><span>Mistral AI</span><button type="button" aria-label="Preview Mistral AI">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Mistral AI portfolio asset">
+    <div><p>AI &amp; LLM Platforms</p><h2>French Minimal Research Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Mistral AI: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card dark" data-category="AI &amp; LLM Platforms" data-name="ollama" style="--accent:#ff4d6d">
+  <div class="prototype-nav"><span>Ollama</span><button type="button" aria-label="Preview Ollama">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Ollama portfolio asset">
+    <div><p>AI &amp; LLM Platforms</p><h2>Local Terminal Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Ollama: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card dark" data-category="AI &amp; LLM Platforms" data-name="opencode ai" style="--accent:#2563eb">
+  <div class="prototype-nav"><span>OpenCode AI</span><button type="button" aria-label="Preview OpenCode AI">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for OpenCode AI portfolio asset">
+    <div><p>AI &amp; LLM Platforms</p><h2>Developer Dark Workspace</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by OpenCode AI: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="AI &amp; LLM Platforms" data-name="replicate" style="--accent:#a3e635">
+  <div class="prototype-nav"><span>Replicate</span><button type="button" aria-label="Preview Replicate">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Replicate portfolio asset">
+    <div><p>AI &amp; LLM Platforms</p><h2>Clean API Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Replicate: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="AI &amp; LLM Platforms" data-name="runway" style="--accent:#ff7a18">
+  <div class="prototype-nav"><span>Runway</span><button type="button" aria-label="Preview Runway">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Runway portfolio asset">
+    <div><p>AI &amp; LLM Platforms</p><h2>Film-Festival Creative Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Runway: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="AI &amp; LLM Platforms" data-name="together ai" style="--accent:#8b5cf6">
+  <div class="prototype-nav"><span>Together AI</span><button type="button" aria-label="Preview Together AI">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Together AI portfolio asset">
+    <div><p>AI &amp; LLM Platforms</p><h2>Blueprint Infrastructure Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Together AI: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card dark" data-category="AI &amp; LLM Platforms" data-name="voltagent" style="--accent:#d97757">
+  <div class="prototype-nav"><span>VoltAgent</span><button type="button" aria-label="Preview VoltAgent">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for VoltAgent portfolio asset">
+    <div><p>AI &amp; LLM Platforms</p><h2>Terminal-Native Agent Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by VoltAgent: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="AI &amp; LLM Platforms" data-name="xai" style="--accent:#7c3aed">
+  <div class="prototype-nav"><span>xAI</span><button type="button" aria-label="Preview xAI">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for xAI portfolio asset">
+    <div><p>AI &amp; LLM Platforms</p><h2>Stark Futuristic Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by xAI: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Developer Tools &amp; IDEs" data-name="cursor" style="--accent:#00e5ff">
+  <div class="prototype-nav"><span>Cursor</span><button type="button" aria-label="Preview Cursor">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Cursor portfolio asset">
+    <div><p>Developer Tools &amp; IDEs</p><h2>AI Code Editor Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Cursor: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Developer Tools &amp; IDEs" data-name="expo" style="--accent:#10b981">
+  <div class="prototype-nav"><span>Expo</span><button type="button" aria-label="Preview Expo">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Expo portfolio asset">
+    <div><p>Developer Tools &amp; IDEs</p><h2>Mobile Builder Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Expo: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Developer Tools &amp; IDEs" data-name="lovable" style="--accent:#facc15">
+  <div class="prototype-nav"><span>Lovable</span><button type="button" aria-label="Preview Lovable">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Lovable portfolio asset">
+    <div><p>Developer Tools &amp; IDEs</p><h2>Friendly Full-Stack Builder Site</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Lovable: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Developer Tools &amp; IDEs" data-name="raycast" style="--accent:#ff4d6d">
+  <div class="prototype-nav"><span>Raycast</span><button type="button" aria-label="Preview Raycast">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Raycast portfolio asset">
+    <div><p>Developer Tools &amp; IDEs</p><h2>Productivity Launcher Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Raycast: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Developer Tools &amp; IDEs" data-name="superhuman" style="--accent:#2563eb">
+  <div class="prototype-nav"><span>Superhuman</span><button type="button" aria-label="Preview Superhuman">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Superhuman portfolio asset">
+    <div><p>Developer Tools &amp; IDEs</p><h2>Premium Productivity Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Superhuman: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Developer Tools &amp; IDEs" data-name="vercel" style="--accent:#a3e635">
+  <div class="prototype-nav"><span>Vercel</span><button type="button" aria-label="Preview Vercel">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Vercel portfolio asset">
+    <div><p>Developer Tools &amp; IDEs</p><h2>Precision Frontend Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Vercel: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card dark" data-category="Developer Tools &amp; IDEs" data-name="warp" style="--accent:#ff7a18">
+  <div class="prototype-nav"><span>Warp</span><button type="button" aria-label="Preview Warp">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Warp portfolio asset">
+    <div><p>Developer Tools &amp; IDEs</p><h2>Terminal Workflow Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Warp: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Backend, Database &amp; DevOps" data-name="clickhouse" style="--accent:#8b5cf6">
+  <div class="prototype-nav"><span>ClickHouse</span><button type="button" aria-label="Preview ClickHouse">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for ClickHouse portfolio asset">
+    <div><p>Backend, Database &amp; DevOps</p><h2>Analytics Engineer Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by ClickHouse: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Backend, Database &amp; DevOps" data-name="composio" style="--accent:#d97757">
+  <div class="prototype-nav"><span>Composio</span><button type="button" aria-label="Preview Composio">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Composio portfolio asset">
+    <div><p>Backend, Database &amp; DevOps</p><h2>Integration Architect Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Composio: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Backend, Database &amp; DevOps" data-name="hashicorp" style="--accent:#7c3aed">
+  <div class="prototype-nav"><span>HashiCorp</span><button type="button" aria-label="Preview HashiCorp">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for HashiCorp portfolio asset">
+    <div><p>Backend, Database &amp; DevOps</p><h2>Infrastructure Consultant Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by HashiCorp: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Backend, Database &amp; DevOps" data-name="mongodb" style="--accent:#00e5ff">
+  <div class="prototype-nav"><span>MongoDB</span><button type="button" aria-label="Preview MongoDB">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for MongoDB portfolio asset">
+    <div><p>Backend, Database &amp; DevOps</p><h2>Document Database Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by MongoDB: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Backend, Database &amp; DevOps" data-name="posthog" style="--accent:#10b981">
+  <div class="prototype-nav"><span>PostHog</span><button type="button" aria-label="Preview PostHog">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for PostHog portfolio asset">
+    <div><p>Backend, Database &amp; DevOps</p><h2>Playful Product Analytics Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by PostHog: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Backend, Database &amp; DevOps" data-name="sanity" style="--accent:#facc15">
+  <div class="prototype-nav"><span>Sanity</span><button type="button" aria-label="Preview Sanity">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Sanity portfolio asset">
+    <div><p>Backend, Database &amp; DevOps</p><h2>Editorial Content Systems Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Sanity: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Backend, Database &amp; DevOps" data-name="sentry" style="--accent:#ff4d6d">
+  <div class="prototype-nav"><span>Sentry</span><button type="button" aria-label="Preview Sentry">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Sentry portfolio asset">
+    <div><p>Backend, Database &amp; DevOps</p><h2>Reliability Engineer Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Sentry: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Backend, Database &amp; DevOps" data-name="supabase" style="--accent:#2563eb">
+  <div class="prototype-nav"><span>Supabase</span><button type="button" aria-label="Preview Supabase">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Supabase portfolio asset">
+    <div><p>Backend, Database &amp; DevOps</p><h2>Open-Source Builder Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Supabase: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Productivity &amp; SaaS" data-name="cal.com" style="--accent:#a3e635">
+  <div class="prototype-nav"><span>Cal.com</span><button type="button" aria-label="Preview Cal.com">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Cal.com portfolio asset">
+    <div><p>Productivity &amp; SaaS</p><h2>Scheduling Consultant Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Cal.com: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Productivity &amp; SaaS" data-name="intercom" style="--accent:#ff7a18">
+  <div class="prototype-nav"><span>Intercom</span><button type="button" aria-label="Preview Intercom">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Intercom portfolio asset">
+    <div><p>Productivity &amp; SaaS</p><h2>Conversational CX Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Intercom: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Productivity &amp; SaaS" data-name="linear" style="--accent:#8b5cf6">
+  <div class="prototype-nav"><span>Linear</span><button type="button" aria-label="Preview Linear">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Linear portfolio asset">
+    <div><p>Productivity &amp; SaaS</p><h2>Minimal Product Leader Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Linear: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Productivity &amp; SaaS" data-name="mintlify" style="--accent:#d97757">
+  <div class="prototype-nav"><span>Mintlify</span><button type="button" aria-label="Preview Mintlify">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Mintlify portfolio asset">
+    <div><p>Productivity &amp; SaaS</p><h2>Documentation Specialist Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Mintlify: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Productivity &amp; SaaS" data-name="notion" style="--accent:#7c3aed">
+  <div class="prototype-nav"><span>Notion</span><button type="button" aria-label="Preview Notion">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Notion portfolio asset">
+    <div><p>Productivity &amp; SaaS</p><h2>Knowledge-Base Personal Site</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Notion: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Productivity &amp; SaaS" data-name="resend" style="--accent:#00e5ff">
+  <div class="prototype-nav"><span>Resend</span><button type="button" aria-label="Preview Resend">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Resend portfolio asset">
+    <div><p>Productivity &amp; SaaS</p><h2>Email Systems Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Resend: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Productivity &amp; SaaS" data-name="zapier" style="--accent:#10b981">
+  <div class="prototype-nav"><span>Zapier</span><button type="button" aria-label="Preview Zapier">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Zapier portfolio asset">
+    <div><p>Productivity &amp; SaaS</p><h2>Automation Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Zapier: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Design &amp; Creative Tools" data-name="airtable" style="--accent:#facc15">
+  <div class="prototype-nav"><span>Airtable</span><button type="button" aria-label="Preview Airtable">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Airtable portfolio asset">
+    <div><p>Design &amp; Creative Tools</p><h2>Structured Creative Database</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Airtable: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Design &amp; Creative Tools" data-name="clay" style="--accent:#ff4d6d">
+  <div class="prototype-nav"><span>Clay</span><button type="button" aria-label="Preview Clay">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Clay portfolio asset">
+    <div><p>Design &amp; Creative Tools</p><h2>Organic Creative Studio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Clay: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Design &amp; Creative Tools" data-name="figma" style="--accent:#2563eb">
+  <div class="prototype-nav"><span>Figma</span><button type="button" aria-label="Preview Figma">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Figma portfolio asset">
+    <div><p>Design &amp; Creative Tools</p><h2>Collaborative Design Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Figma: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Design &amp; Creative Tools" data-name="framer" style="--accent:#a3e635">
+  <div class="prototype-nav"><span>Framer</span><button type="button" aria-label="Preview Framer">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Framer portfolio asset">
+    <div><p>Design &amp; Creative Tools</p><h2>Motion-First Website Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Framer: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Design &amp; Creative Tools" data-name="miro" style="--accent:#ff7a18">
+  <div class="prototype-nav"><span>Miro</span><button type="button" aria-label="Preview Miro">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Miro portfolio asset">
+    <div><p>Design &amp; Creative Tools</p><h2>Visual Collaboration Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Miro: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Design &amp; Creative Tools" data-name="webflow" style="--accent:#8b5cf6">
+  <div class="prototype-nav"><span>Webflow</span><button type="button" aria-label="Preview Webflow">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Webflow portfolio asset">
+    <div><p>Design &amp; Creative Tools</p><h2>Polished No-Code Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Webflow: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Fintech &amp; Crypto" data-name="binance" style="--accent:#d97757">
+  <div class="prototype-nav"><span>Binance</span><button type="button" aria-label="Preview Binance">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Binance portfolio asset">
+    <div><p>Fintech &amp; Crypto</p><h2>Trading-Floor Personal Brand</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Binance: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Fintech &amp; Crypto" data-name="coinbase" style="--accent:#7c3aed">
+  <div class="prototype-nav"><span>Coinbase</span><button type="button" aria-label="Preview Coinbase">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Coinbase portfolio asset">
+    <div><p>Fintech &amp; Crypto</p><h2>Trust-Focused Fintech Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Coinbase: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Fintech &amp; Crypto" data-name="kraken" style="--accent:#00e5ff">
+  <div class="prototype-nav"><span>Kraken</span><button type="button" aria-label="Preview Kraken">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Kraken portfolio asset">
+    <div><p>Fintech &amp; Crypto</p><h2>Data-Dense Crypto Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Kraken: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Fintech &amp; Crypto" data-name="mastercard" style="--accent:#10b981">
+  <div class="prototype-nav"><span>Mastercard</span><button type="button" aria-label="Preview Mastercard">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Mastercard portfolio asset">
+    <div><p>Fintech &amp; Crypto</p><h2>Warm Payments Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Mastercard: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Fintech &amp; Crypto" data-name="revolut" style="--accent:#facc15">
+  <div class="prototype-nav"><span>Revolut</span><button type="button" aria-label="Preview Revolut">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Revolut portfolio asset">
+    <div><p>Fintech &amp; Crypto</p><h2>Sleek Finance Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Revolut: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Fintech &amp; Crypto" data-name="stripe" style="--accent:#ff4d6d">
+  <div class="prototype-nav"><span>Stripe</span><button type="button" aria-label="Preview Stripe">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Stripe portfolio asset">
+    <div><p>Fintech &amp; Crypto</p><h2>Elegant Infrastructure Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Stripe: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Fintech &amp; Crypto" data-name="wise" style="--accent:#2563eb">
+  <div class="prototype-nav"><span>Wise</span><button type="button" aria-label="Preview Wise">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Wise portfolio asset">
+    <div><p>Fintech &amp; Crypto</p><h2>Friendly Global Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Wise: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="E-commerce &amp; Retail" data-name="airbnb" style="--accent:#a3e635">
+  <div class="prototype-nav"><span>Airbnb</span><button type="button" aria-label="Preview Airbnb">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Airbnb portfolio asset">
+    <div><p>E-commerce &amp; Retail</p><h2>Hospitality Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Airbnb: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="E-commerce &amp; Retail" data-name="meta" style="--accent:#ff7a18">
+  <div class="prototype-nav"><span>Meta</span><button type="button" aria-label="Preview Meta">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Meta portfolio asset">
+    <div><p>E-commerce &amp; Retail</p><h2>Product Photography Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Meta: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="E-commerce &amp; Retail" data-name="nike" style="--accent:#8b5cf6">
+  <div class="prototype-nav"><span>Nike</span><button type="button" aria-label="Preview Nike">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Nike portfolio asset">
+    <div><p>E-commerce &amp; Retail</p><h2>Bold Athletic Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Nike: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="E-commerce &amp; Retail" data-name="shopify" style="--accent:#d97757">
+  <div class="prototype-nav"><span>Shopify</span><button type="button" aria-label="Preview Shopify">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Shopify portfolio asset">
+    <div><p>E-commerce &amp; Retail</p><h2>Commerce Builder Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Shopify: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="E-commerce &amp; Retail" data-name="starbucks" style="--accent:#7c3aed">
+  <div class="prototype-nav"><span>Starbucks</span><button type="button" aria-label="Preview Starbucks">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Starbucks portfolio asset">
+    <div><p>E-commerce &amp; Retail</p><h2>Community Brand Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Starbucks: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Media &amp; Consumer Tech" data-name="apple" style="--accent:#00e5ff">
+  <div class="prototype-nav"><span>Apple</span><button type="button" aria-label="Preview Apple">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Apple portfolio asset">
+    <div><p>Media &amp; Consumer Tech</p><h2>Premium Product Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Apple: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Media &amp; Consumer Tech" data-name="hp" style="--accent:#10b981">
+  <div class="prototype-nav"><span>HP</span><button type="button" aria-label="Preview HP">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for HP portfolio asset">
+    <div><p>Media &amp; Consumer Tech</p><h2>Clean Hardware/Systems Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by HP: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Media &amp; Consumer Tech" data-name="ibm" style="--accent:#facc15">
+  <div class="prototype-nav"><span>IBM</span><button type="button" aria-label="Preview IBM">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for IBM portfolio asset">
+    <div><p>Media &amp; Consumer Tech</p><h2>Enterprise Systems Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by IBM: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Media &amp; Consumer Tech" data-name="nvidia" style="--accent:#ff4d6d">
+  <div class="prototype-nav"><span>NVIDIA</span><button type="button" aria-label="Preview NVIDIA">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for NVIDIA portfolio asset">
+    <div><p>Media &amp; Consumer Tech</p><h2>GPU/AI Power Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by NVIDIA: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Media &amp; Consumer Tech" data-name="pinterest" style="--accent:#2563eb">
+  <div class="prototype-nav"><span>Pinterest</span><button type="button" aria-label="Preview Pinterest">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Pinterest portfolio asset">
+    <div><p>Media &amp; Consumer Tech</p><h2>Visual Discovery Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Pinterest: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card dark" data-category="Media &amp; Consumer Tech" data-name="playstation" style="--accent:#a3e635">
+  <div class="prototype-nav"><span>PlayStation</span><button type="button" aria-label="Preview PlayStation">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for PlayStation portfolio asset">
+    <div><p>Media &amp; Consumer Tech</p><h2>Gaming Creative Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by PlayStation: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Media &amp; Consumer Tech" data-name="spacex" style="--accent:#ff7a18">
+  <div class="prototype-nav"><span>SpaceX</span><button type="button" aria-label="Preview SpaceX">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for SpaceX portfolio asset">
+    <div><p>Media &amp; Consumer Tech</p><h2>Frontier Engineering Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by SpaceX: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Media &amp; Consumer Tech" data-name="spotify" style="--accent:#8b5cf6">
+  <div class="prototype-nav"><span>Spotify</span><button type="button" aria-label="Preview Spotify">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Spotify portfolio asset">
+    <div><p>Media &amp; Consumer Tech</p><h2>Music/Creator Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Spotify: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Media &amp; Consumer Tech" data-name="the verge" style="--accent:#d97757">
+  <div class="prototype-nav"><span>The Verge</span><button type="button" aria-label="Preview The Verge">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for The Verge portfolio asset">
+    <div><p>Media &amp; Consumer Tech</p><h2>Tech Editorial Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by The Verge: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Media &amp; Consumer Tech" data-name="uber" style="--accent:#7c3aed">
+  <div class="prototype-nav"><span>Uber</span><button type="button" aria-label="Preview Uber">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Uber portfolio asset">
+    <div><p>Media &amp; Consumer Tech</p><h2>Urban Product Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Uber: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Media &amp; Consumer Tech" data-name="vodafone" style="--accent:#00e5ff">
+  <div class="prototype-nav"><span>Vodafone</span><button type="button" aria-label="Preview Vodafone">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Vodafone portfolio asset">
+    <div><p>Media &amp; Consumer Tech</p><h2>Telecom/Scale Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Vodafone: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Media &amp; Consumer Tech" data-name="wired" style="--accent:#10b981">
+  <div class="prototype-nav"><span>WIRED</span><button type="button" aria-label="Preview WIRED">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for WIRED portfolio asset">
+    <div><p>Media &amp; Consumer Tech</p><h2>Dense Editorial Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by WIRED: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Automotive" data-name="bmw" style="--accent:#facc15">
+  <div class="prototype-nav"><span>BMW</span><button type="button" aria-label="Preview BMW">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for BMW portfolio asset">
+    <div><p>Automotive</p><h2>Premium Engineering Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by BMW: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Automotive" data-name="bmw m" style="--accent:#ff4d6d">
+  <div class="prototype-nav"><span>BMW M</span><button type="button" aria-label="Preview BMW M">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for BMW M portfolio asset">
+    <div><p>Automotive</p><h2>Performance Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by BMW M: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Automotive" data-name="bugatti" style="--accent:#2563eb">
+  <div class="prototype-nav"><span>Bugatti</span><button type="button" aria-label="Preview Bugatti">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Bugatti portfolio asset">
+    <div><p>Automotive</p><h2>Luxury Creative Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Bugatti: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Automotive" data-name="ferrari" style="--accent:#a3e635">
+  <div class="prototype-nav"><span>Ferrari</span><button type="button" aria-label="Preview Ferrari">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Ferrari portfolio asset">
+    <div><p>Automotive</p><h2>Dramatic Editorial Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Ferrari: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card dark" data-category="Automotive" data-name="lamborghini" style="--accent:#ff7a18">
+  <div class="prototype-nav"><span>Lamborghini</span><button type="button" aria-label="Preview Lamborghini">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Lamborghini portfolio asset">
+    <div><p>Automotive</p><h2>Cathedral-Black Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Lamborghini: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Automotive" data-name="renault" style="--accent:#8b5cf6">
+  <div class="prototype-nav"><span>Renault</span><button type="button" aria-label="Preview Renault">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Renault portfolio asset">
+    <div><p>Automotive</p><h2>Colorful Innovation Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Renault: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Automotive" data-name="tesla" style="--accent:#d97757">
+  <div class="prototype-nav"><span>Tesla</span><button type="button" aria-label="Preview Tesla">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Tesla portfolio asset">
+    <div><p>Automotive</p><h2>Radical Minimal Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Tesla: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Retro Web Nostalgia" data-name="dell 1996" style="--accent:#7c3aed">
+  <div class="prototype-nav"><span>Dell 1996</span><button type="button" aria-label="Preview Dell 1996">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Dell 1996 portfolio asset">
+    <div><p>Retro Web Nostalgia</p><h2>Retro Catalog Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Dell 1996: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article>
+<article class="system-card light" data-category="Retro Web Nostalgia" data-name="nintendo.com 2001" style="--accent:#00e5ff">
+  <div class="prototype-nav"><span>Nintendo.com 2001</span><button type="button" aria-label="Preview Nintendo.com 2001">Open</button></div>
+  <div class="prototype-hero">
+    <img src="https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_640,c_fill,ar_4:3/sample" alt="Cloudinary placeholder for Nintendo.com 2001 portfolio asset">
+    <div><p>Retro Web Nostalgia</p><h2>Y2K Console Portfolio</h2></div>
+  </div>
+  <div class="prototype-content">
+    <strong>[Your Name]</strong>
+    <p>Interactive personal website prototype inspired by Nintendo.com 2001: hero, featured work, process, proof, and contact.</p>
+    <div class="chips"><span>Hero</span><span>Work</span><span>About</span><span>Contact</span></div>
+  </div>
+</article></section><p class="empty" id="empty">No prototypes match that filter.</p>
+</main>
+<script>
+const search=document.querySelector('#search');const buttons=[...document.querySelectorAll('[data-filter]')];const cards=[...document.querySelectorAll('.system-card')];const empty=document.querySelector('#empty');let active='All';
+function applyFilters(){const q=search.value.trim().toLowerCase();let visible=0;cards.forEach(card=>{const category=card.dataset.category;const haystack=(card.innerText+' '+card.dataset.name+' '+category).toLowerCase();const show=(active==='All'||category===active)&&(!q||haystack.includes(q));card.style.display=show?'block':'none';if(show)visible++;});empty.style.display=visible?'none':'block';}
+buttons.forEach(btn=>btn.addEventListener('click',()=>{active=btn.dataset.filter;buttons.forEach(b=>b.classList.toggle('active',b===btn));applyFilters();}));buttons[0].classList.add('active');search.addEventListener('input',applyFilters);
+document.querySelectorAll('.prototype-nav button').forEach(btn=>btn.addEventListener('click',e=>{const card=e.currentTarget.closest('.system-card');card.scrollIntoView({behavior:'smooth',block:'center'});card.animate([{transform:'scale(1)'},{transform:'scale(1.025)'},{transform:'scale(1)'}],{duration:360});}));
+</script>
+</body>
+</html>
